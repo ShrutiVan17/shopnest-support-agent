@@ -14,8 +14,8 @@ It runs on **NVIDIA Nemotron 3** through an OpenAI-compatible API. Every busines
 
 ## Live demo
 
-**Try it:** _link coming soon_. Use a demo account from the table below.
-The admin dashboard is at `/admin` (the token is shown on the sign-in page). Free hosting sleeps when idle, so the first load can take about 50 seconds.
+**Try it: https://shopnest-support-agent.onrender.com** Use a demo account from the table below.
+Admin dashboard: https://shopnest-support-agent.onrender.com/admin (the token is shown on the sign-in page). Free hosting sleeps when idle, so the first load can take about 50 seconds.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ShrutiVan17/shopnest-support-agent)
 
