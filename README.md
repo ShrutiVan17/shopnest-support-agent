@@ -12,6 +12,13 @@ It runs on **NVIDIA Nemotron 3** through an OpenAI-compatible API. Every busines
 
 ---
 
+## Live demo
+
+**Try it:** _link coming soon_. Use a demo account from the table below.
+The admin dashboard is at `/admin` (the token is shown on the sign-in page). Free hosting sleeps when idle, so the first load can take about 50 seconds.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ShrutiVan17/shopnest-support-agent)
+
 ## Why this project
 
 Support teams spend most of their time on a few repetitive requests: *Where is my order? Can I get a refund? Can I change my address?* A chatbot that only *talks* doesn't help with those. This agent **acts**, safely:
@@ -44,8 +51,8 @@ Support teams spend most of their time on a few repetitive requests: *Where is m
 - Agent loop written from scratch (no LangChain), so every step is visible and testable
 - Works with any OpenAI-compatible endpoint: NVIDIA NIM, OpenRouter, vLLM, Ollama
 - LLM client retries with exponential backoff on 429 and 5xx responses
-- Rate limiting, input-length limits, one turn at a time per conversation, and no internal errors shown to users
-- **35 automated tests** (no API key needed: a scripted fake model drives the agent)
+- Ready for public traffic: per-IP rate limiting behind a proxy, a daily message cap, and one-click demo reset. Input-length limits, one turn at a time per conversation, and no internal errors shown to users
+- **37 automated tests** (no API key needed: a scripted fake model drives the agent)
 - Docker image, docker-compose and GitHub Actions CI (Python 3.11–3.13 plus a Docker build)
 
 ## Architecture
@@ -119,7 +126,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-The 35 tests cover the guardrails (verification, lockout after 3 failed attempts, cross-account isolation, refund limits and windows, return fees), the agent loop (tool flow, reasoning-trace stripping, the step limit, rolling back history when the LLM fails, the history window) and the API (streaming, admin auth, the human-approval flow, rate limiting, hiding internal errors).
+The 37 tests cover the guardrails (verification, lockout after 3 failed attempts, cross-account isolation, refund limits and windows, return fees), the agent loop (tool flow, reasoning-trace stripping, the step limit, rolling back history when the LLM fails, the history window) and the API (streaming, admin auth, the human-approval flow, rate limiting, hiding internal errors).
 
 ## Evals (real model)
 
@@ -151,7 +158,7 @@ app/
 static/          chat UI + admin dashboard (plain HTML/CSS/JS, no build step)
 knowledge_base/  store policies (Markdown)
 evals/           end-to-end scenarios + runner
-tests/           35 pytest tests with a scripted fake model
+tests/           37 pytest tests with a scripted fake model
 ```
 
 ## Roadmap

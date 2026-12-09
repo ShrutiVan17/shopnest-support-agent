@@ -106,5 +106,18 @@ $("login-form").addEventListener("submit", (e) => {
 $("refresh").addEventListener("click", () => load().catch(() => {}));
 $("logout").addEventListener("click", () => { localStorage.removeItem("adminToken"); token = ""; showLogin(); });
 
+$("reset-demo").addEventListener("click", async () => {
+  if (!confirm("Restore the original demo orders? All conversations, refunds and tickets will be cleared.")) return;
+  await api("/api/admin/reset-demo", { method: "POST" }).catch((e) => alert(e.message));
+  await load().catch(() => {});
+});
+
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  if (!h.demo_admin_token) return;
+  $("demo-hint").hidden = false;
+  $("demo-hint").innerHTML = 'Live demo: use the token <code>' + esc(h.demo_admin_token) + "</code>";
+  $("token").value = h.demo_admin_token;
+});
+
 if (token) load().catch(() => {}); else showLogin();
 setInterval(() => { if (token && !$("dash").hidden) load().catch(() => {}); }, 15000);

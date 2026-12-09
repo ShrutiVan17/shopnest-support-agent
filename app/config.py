@@ -36,6 +36,10 @@ class Settings:
     refund_window_days: int = int(os.getenv("REFUND_WINDOW_DAYS", "30"))
     max_agent_steps: int = int(os.getenv("MAX_AGENT_STEPS", "8"))
     admin_token: str = os.getenv("ADMIN_TOKEN", "admin-demo-token")
+    # Public demo mode: shows the admin token on the admin sign-in page so visitors can explore it.
+    public_demo: bool = os.getenv("PUBLIC_DEMO", "false").lower() == "true"
+    # Cap on chat messages per day across all users (protects your API credits). 0 = unlimited.
+    daily_message_limit: int = int(os.getenv("DAILY_MESSAGE_LIMIT", "0"))
 
 
 settings = Settings()

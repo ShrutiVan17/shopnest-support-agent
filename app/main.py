@@ -41,6 +41,7 @@ _busy: dict[str, float] = {}  # conversation_id -> time a turn started
 BUSY_TIMEOUT = 120
 _sessions_guard = threading.Lock()
 _hits: dict[str, deque] = defaultdict(deque)
+_daily = {"day": "", "count": 0}
 
 
 # ------------------------------------------------------------------ models
@@ -66,6 +67,18 @@ def _rate_limit(request: Request) -> None:
     if len(q) >= RATE_LIMIT:
         raise HTTPException(429, "Too many messages. Please wait a minute.")
     q.append(t)
+    if len(_hits) > 10_000:  # forget idle clients so memory stays bounded
+        for key in [k for k, v in _hits.items() if not v or t - v[-1] > 60]:
+            del _hits[key]
+
+    if settings.daily_message_limit:
+        today = db.now().date().isoformat()
+        with _sessions_guard:
+            if _daily["day"] != today:
+                _daily.update(day=today, count=0)
+            if _daily["count"] >= settings.daily_message_limit:
+                raise HTTPException(429, "The live demo has reached today's message limit. Please try again tomorrow.")
+            _daily["count"] += 1
 
 
 def _get_session(conversation_id: str) -> Session:
@@ -100,8 +113,11 @@ def admin_page():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "model": getattr(app.state.model, "model", "custom"),
+    info = {"status": "ok", "model": getattr(app.state.model, "model", "custom"),
             "llm_configured": bool(getattr(app.state.model, "api_key", True))}
+    if settings.public_demo:
+        info["demo_admin_token"] = settings.admin_token
+    return info
 
 
 # -------------------------------------------------------------- customer API
@@ -247,6 +263,16 @@ def list_conversations():
 @app.get("/api/admin/conversations/{conversation_id}/messages", dependencies=admin)
 def conversation_messages(conversation_id: str):
     return _rows("SELECT role, content, at FROM messages WHERE conversation_id = ? ORDER BY id", (conversation_id,))
+
+
+@app.post("/api/admin/reset-demo", dependencies=admin)
+def reset_demo():
+    """Restore the original demo orders so the next visitor gets the same scenarios."""
+    db.init_db(reset=True)
+    with _sessions_guard:
+        _sessions.clear()
+        _busy.clear()
+    return {"ok": True}
 
 
 @app.get("/api/admin/audit", dependencies=admin)

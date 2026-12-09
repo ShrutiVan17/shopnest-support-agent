@@ -108,3 +108,24 @@ def test_internal_errors_are_not_leaked(client):
     cid = client.post("/api/conversations").json()["conversation_id"]
     events = chat(client, cid, "hi")
     assert events == [{"type": "error", "message": "Something went wrong. Please try again."}]
+
+
+def test_daily_limit_and_demo_reset(client, monkeypatch):
+    monkeypatch.setattr(settings, "daily_message_limit", 1)
+    main._daily.update(day="", count=0)
+    main.app.state.model = FakeModel(reply("hello"))
+    cid = client.post("/api/conversations").json()["conversation_id"]
+    chat(client, cid, "hi")
+    res = client.post("/api/chat", json={"conversation_id": cid, "message": "again"})
+    assert res.status_code == 429 and "today" in res.json()["detail"]
+
+    assert client.post("/api/admin/reset-demo", headers=ADMIN).json()["ok"]
+    monkeypatch.setattr(settings, "daily_message_limit", 0)
+    assert client.post("/api/chat", json={"conversation_id": cid, "message": "x"}).status_code == 404
+    assert client.get("/api/admin/conversations", headers=ADMIN).json() == []
+
+
+def test_demo_token_only_shown_in_public_demo(client, monkeypatch):
+    assert "demo_admin_token" not in client.get("/api/health").json()
+    monkeypatch.setattr(settings, "public_demo", True)
+    assert client.get("/api/health").json()["demo_admin_token"] == settings.admin_token

@@ -12,6 +12,7 @@
     <div class="spacer"></div>
     <span class="pill" id="updated">–</span>
     <button class="btn ghost small" id="refresh">Refresh</button>
+    <button class="btn ghost small" id="reset-demo" title="Restore the original demo orders">Reset demo data</button>
     <button class="btn ghost small" id="logout">Sign out</button>
     <a class="btn ghost small" href="/" style="text-decoration:none">Customer chat</a>
   </header>
@@ -23,6 +24,7 @@
       <input id="token" type="password" placeholder="Admin token" autocomplete="off" aria-label="Admin token">
       <button class="btn" style="padding:10px 18px" type="submit">Sign in</button>
     </form>
+    <p id="demo-hint" style="font-size:13px;color:var(--muted)" hidden></p>
     <p id="login-err" style="color:var(--bad);font-size:13px"></p>
   </section>
 
@@ -63,6 +65,6 @@
       <div class="scroll"><table id="audit"></table></div>
     </section>
   </main>
-  <script src="/static/admin.js?v=2"></script>
+  <script src="/static/admin.js?v=3"></script>
 </body>
 </html>

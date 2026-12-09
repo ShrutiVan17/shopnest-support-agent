@@ -1,0 +1,19 @@
+# Render Blueprint: one-click deploy of the live demo (free plan).
+services:
+  - type: web
+    name: shopnest-support-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false            # Render asks for this when you create the service
+      - key: LLM_MODEL
+        value: nvidia/nemotron-3-nano-30b-a3b
+      - key: PUBLIC_DEMO
+        value: "true"          # shows the admin token on /admin so visitors can explore it
+      - key: ADMIN_TOKEN
+        value: admin-demo-token
+      - key: DAILY_MESSAGE_LIMIT
+        value: "300"           # protects your API credits from abuse
