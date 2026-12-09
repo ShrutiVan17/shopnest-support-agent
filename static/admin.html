@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopNest Support · Admin</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Shop<span>Nest</span> Support · Admin</div>
+    <div class="spacer"></div>
+    <span class="pill" id="updated">–</span>
+    <button class="btn ghost small" id="refresh">Refresh</button>
+    <button class="btn ghost small" id="logout">Sign out</button>
+    <a class="btn ghost small" href="/" style="text-decoration:none">Customer chat</a>
+  </header>
+
+  <section class="card login" id="login" hidden>
+    <h2 style="margin:0;font-size:18px">Admin sign-in</h2>
+    <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Enter the ADMIN_TOKEN from your .env file.</p>
+    <form id="login-form">
+      <input id="token" type="password" placeholder="Admin token" autocomplete="off" aria-label="Admin token">
+      <button class="btn" style="padding:10px 18px" type="submit">Sign in</button>
+    </form>
+    <p id="login-err" style="color:var(--bad);font-size:13px"></p>
+  </section>
+
+  <main class="admin" id="dash" hidden>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><h2>Refunds waiting for approval</h2><div class="spacer"></div>
+          <span class="pill" id="pending-count">0</span></div>
+        <div class="scroll"><table id="refunds"></table></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Tool usage</h2></div>
+        <div class="bars" id="tool-usage"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>Escalation tickets</h2></div>
+      <div class="scroll"><table id="tickets"></table></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><h2>Recent conversations</h2></div>
+        <div class="scroll"><table id="conversations"></table></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2 id="transcript-title">Transcript</h2></div>
+        <div class="scroll"><div class="transcript" id="transcript">
+          <div class="empty">Select a conversation to read it.</div></div></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>Audit log</h2></div>
+      <div class="scroll"><table id="audit"></table></div>
+    </section>
+  </main>
+  <script src="/static/admin.js?v=2"></script>
+</body>
+</html>

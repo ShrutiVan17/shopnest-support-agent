@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopNest Support · AI Agent</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Shop<span>Nest</span> Support</div>
+    <span class="pill" id="model-pill">model: …</span>
+    <div class="spacer"></div>
+    <span class="pill warn" id="verify-pill">Not verified</span>
+    <button class="btn ghost small" id="new-chat">New chat</button>
+    <a class="btn ghost small" href="/admin" style="text-decoration:none">Admin dashboard</a>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-label="Chat">
+      <div id="messages" aria-live="polite"></div>
+      <div class="rating" id="rating" hidden>
+        Was this helpful?
+        <button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button>
+        <button data-r="4">4</button><button data-r="5">5</button>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button class="chip">Where is my order?</button>
+        <button class="chip">My headphones arrived broken, I want a refund</button>
+        <button class="chip">Can I change my delivery address?</button>
+        <button class="chip">What is your return policy?</button>
+        <button class="chip">I want to talk to a human</button>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="input" placeholder="Type your message…" rows="1" maxlength="2000"
+                  aria-label="Message"></textarea>
+        <button class="btn" id="send" type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <div class="card-head"><h2>This conversation</h2></div>
+        <div class="stats">
+          <div class="stat"><div class="v" id="s-latency">–</div><div class="k">Last reply</div></div>
+          <div class="stat"><div class="v" id="s-tools">0</div><div class="k">Tool calls</div></div>
+          <div class="stat"><div class="v" id="s-tokens">0</div><div class="k">Tokens</div></div>
+        </div>
+      </section>
+      <section class="card" style="flex:1">
+        <div class="card-head"><h2>Agent activity</h2><div class="spacer"></div>
+          <span class="pill">live</span></div>
+        <div id="trace"><div class="empty">Tool calls appear here as the agent works.</div></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Demo accounts</h2></div>
+        <div class="demo">
+          <code>aisha@example.com</code> · <code>ORD-1001</code> (gold)<br>
+          <code>rahul@example.com</code> · <code>ORD-1003</code><br>
+          <code>emma@example.com</code> · <code>ORD-1004</code><br>
+          <code>diego@example.com</code> · <code>ORD-1005</code> (gold)
+        </div>
+      </section>
+    </aside>
+  </main>
+  <script src="/static/chat.js?v=2"></script>
+</body>
+</html>
