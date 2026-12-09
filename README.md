@@ -1,5 +1,7 @@
 # ShopNest Support Agent: an AI customer-support agent that takes real actions
 
+[![CI](https://github.com/ShrutiVan17/shopnest-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ShrutiVan17/shopnest-support-agent/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 An AI agent for an online store that resolves support requests from start to finish. It verifies the customer, looks up orders, tracks shipments, issues refunds, cancels orders, changes addresses, answers policy questions from the store's own documents, and hands off to a human when it should.
 
 It runs on **NVIDIA Nemotron 3** through an OpenAI-compatible API. Every business rule is **enforced in code, not just in the prompt**, so a confused model or a prompt-injection attempt can't leak another customer's data or issue a refund it shouldn't.
