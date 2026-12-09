@@ -143,6 +143,8 @@ tr.clickable { cursor: pointer; } tr.clickable:hover td { background: var(--bg);
 }
 
 @media (max-width: 900px) {
+  .topbar { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+  #model-pill { display: none; }
   .layout { grid-template-columns: 1fr; height: auto; }
   #messages { min-height: 60vh; }
   .grid2 { grid-template-columns: 1fr; }
