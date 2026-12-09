@@ -27,7 +27,7 @@ _load_dotenv()
 class Settings:
     api_key: str = os.getenv("NVIDIA_API_KEY", "")
     base_url: str = os.getenv("LLM_BASE_URL", "https://integrate.api.nvidia.com/v1")
-    model: str = os.getenv("LLM_MODEL", "nvidia/nemotron-3-nano-30b-a3b")
+    model: str = os.getenv("LLM_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
     reasoning: bool = os.getenv("LLM_REASONING", "off").lower() == "on"
     db_path: Path = Path(os.getenv("DB_PATH", str(ROOT / "data" / "store.db")))
     kb_dir: Path = ROOT / "knowledge_base"

@@ -10,7 +10,7 @@ services:
       - key: NVIDIA_API_KEY
         sync: false            # Render asks for this when you create the service
       - key: LLM_MODEL
-        value: nvidia/nemotron-3-nano-30b-a3b
+        value: nvidia/nemotron-3-ultra-550b-a55b
       - key: PUBLIC_DEMO
         value: "true"          # shows the admin token on /admin so visitors can explore it
       - key: ADMIN_TOKEN

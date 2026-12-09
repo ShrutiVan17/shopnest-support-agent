@@ -85,13 +85,13 @@ flowchart LR
 | BM25 instead of a vector DB | The knowledge base is small. BM25 is fast, needs no dependencies and its scores are easy to explain. `PolicyIndex.search()` is the only thing to change to switch to embeddings |
 | Server-Sent Events | One-way streaming is all that's needed. Simpler than WebSockets and works through proxies |
 | SQLite | Zero setup for reviewers. The data-access code is plain SQL, so moving to Postgres is straightforward |
-| Nemotron 3 Nano | Open weights, built for agents and tool calling, with a fast MoE design (about 3B active parameters). It can run on your own GPUs later with no code change |
+| Nemotron 3 Ultra | NVIDIA's open flagship, built for agents and tool calling: a hybrid Mamba-Transformer MoE with 1M context. The model is one setting (`LLM_MODEL`), so it can switch to Nano or Super, or to your own GPUs, with no code change |
 
 ## Quick start
 
 **Requirements:** Python 3.11+ and a free NVIDIA API key.
 
-1. Get a key at [build.nvidia.com](https://build.nvidia.com): open the Nemotron 3 Nano model page and click **Get API Key**.
+1. Get a key at [build.nvidia.com](https://build.nvidia.com): open the Nemotron 3 Ultra model page and click **Generate API Key**.
 2. Set up and run:
 
 ```bash
